@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 
 const authRoutes = require('./routers/authRoutes');
 const taskRoutes = require('./routers/taskRoutes');
+const { applyTimestamps } = require('./models/Task');
 
 dotenv.config();
 const app = express();
@@ -26,7 +27,11 @@ app.get('/', (req, res) => {
     res.json({ message: 'TEST' });
 });
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-    console.log(`Server berhasil berjalan di port ${PORT}`);
-});
+if (process.env.NODE_ENV !== 'production') {
+    const PORT = process.env.PORT || 5000;
+    app.Listen(PORT, () => {
+        console.log('Server berhasil berjalan di port ${PORT}');
+    });
+}
+
+module.exports = app;
